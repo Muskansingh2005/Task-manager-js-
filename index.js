@@ -16,7 +16,6 @@ addTaskBtn.addEventListener("click", function () {
     alert("Please enter a task");
     return;
   }
-
   tasks.push({
     text: value,
     priority: priority,
@@ -101,4 +100,13 @@ themeToggle.addEventListener("click", function () {
     themeToggle.textContent = "🌙 Dark Mode";
     localStorage.setItem("theme", "light");
   }
+});
+
+document.getElementById("completedtask").addEventListener("click", function(){
+  let completedTasks = tasks.filter(task => task.complted == true);
+  renderTasks(completedTasks);
+});
+
+document.getElementById("Alltask").addEventListener("click", function () {
+  renderTasks(tasks);
 });
